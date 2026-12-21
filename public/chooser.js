@@ -13,31 +13,31 @@
   ];
   const stillSlots = (file) => Object.fromEntries(FRAME_FILES.map((name) => [name, file]));
   const maleSlots = {
-    'female-cloud-0.svg': 'avatars/man/breathing/frame-0.png?v=natural-center-locked-clean-v5',
-    'female-cloud-1.svg': 'avatars/man/breathing/frame-1.png?v=natural-center-locked-clean-v5',
-    'female-cloud-2.svg': 'avatars/man/breathing/frame-2.png?v=natural-center-locked-clean-v5',
-    'female-cloud-3.svg': 'avatars/man/breathing/frame-3.png?v=natural-center-locked-clean-v5',
-    'female-cloud-4.svg': 'avatars/man/breathing/frame-4.png?v=natural-center-locked-clean-v5',
-    'female-pose-0.svg': 'avatars/man/poses/side-cushion.png',
-    'female-pose-1.svg': 'avatars/man/poses/side-upright.png',
-    'female-pose-2.svg': 'avatars/man/poses/front-palms-up.png',
-    'female-pose-3.svg': 'avatars/man/poses/front-hands-lap.png',
-    'female-shoulders-relaxed-0.png': 'animations/shoulders-relaxed-man-v2-approved/frame-01-raised.png',
+    'female-cloud-0.svg': 'avatars/man/breathing/frame-0.webp?v=natural-center-locked-clean-v5',
+    'female-cloud-1.svg': 'avatars/man/breathing/frame-1.webp?v=natural-center-locked-clean-v5',
+    'female-cloud-2.svg': 'avatars/man/breathing/frame-2.webp?v=natural-center-locked-clean-v5',
+    'female-cloud-3.svg': 'avatars/man/breathing/frame-3.webp?v=natural-center-locked-clean-v5',
+    'female-cloud-4.svg': 'avatars/man/breathing/frame-4.webp?v=natural-center-locked-clean-v5',
+    'female-pose-0.svg': 'avatars/man/poses/side-cushion.webp',
+    'female-pose-1.svg': 'avatars/man/poses/side-upright.webp',
+    'female-pose-2.svg': 'avatars/man/poses/front-palms-up.webp',
+    'female-pose-3.svg': 'avatars/man/poses/front-hands-lap.webp',
+    'female-shoulders-relaxed-0.png': 'animations/shoulders-relaxed-man-v2-approved/frame-01-raised.webp',
     // The approved files' 02/03 names are reversed relative to their visible poses.
     // Keep the semantic app slots anatomical: raised, halfway, fully relaxed.
-    'female-shoulders-relaxed-1.png': 'animations/shoulders-relaxed-man-v2-approved/frame-03-relaxed.png',
-    'female-shoulders-relaxed-2.png': 'animations/shoulders-relaxed-man-v2-approved/frame-02-release.png',
-    'female-spine-upright-0.png': 'animations/spine-upright-man-v4/frame-01-rounded.png',
-    'female-spine-upright-1.png': 'animations/spine-upright-man-v4/frame-02-lengthening.png',
-    'female-spine-upright-2.png': 'animations/spine-upright-man-v4/frame-03-upright.png',
-    'female-head-position-0.png': 'animations/head-position-chin-down-man-v1/frame-01-head-high.png?v=2026.11.06.1',
-    'female-head-position-1.png': 'animations/head-position-chin-down-man-v1/frame-02-lower-1.png?v=2026.11.06.1',
-    'female-head-position-2.png': 'animations/head-position-chin-down-man-v1/frame-03-lower-2.png?v=2026.11.06.1',
-    'female-head-position-3.png': 'animations/head-position-chin-down-man-v1/frame-04-near-rest.png?v=2026.11.06.1',
-    'female-head-position-4.png': 'animations/head-position-chin-down-man-v1/frame-05-rest.png?v=2026.11.06.1',
-    'female-head-position-5.png': 'animations/head-position-chin-down-man-v1/frame-06-hold-1.png?v=2026.11.06.1',
-    'female-head-position-6.png': 'animations/head-position-chin-down-man-v1/frame-07-hold-2.png?v=2026.11.06.1',
-    'female-head-position-7.png': 'animations/head-position-chin-down-man-v1/frame-08-rest-final.png?v=2026.11.06.1',
+    'female-shoulders-relaxed-1.png': 'animations/shoulders-relaxed-man-v2-approved/frame-03-relaxed.webp',
+    'female-shoulders-relaxed-2.png': 'animations/shoulders-relaxed-man-v2-approved/frame-02-release.webp',
+    'female-spine-upright-0.png': 'animations/spine-upright-man-v4/frame-01-rounded.webp',
+    'female-spine-upright-1.png': 'animations/spine-upright-man-v4/frame-02-lengthening.webp',
+    'female-spine-upright-2.png': 'animations/spine-upright-man-v4/frame-03-upright.webp',
+    'female-head-position-0.png': 'animations/head-position-chin-down-man-v1/frame-01-head-high.webp?v=2026.11.06.1',
+    'female-head-position-1.png': 'animations/head-position-chin-down-man-v1/frame-02-lower-1.webp?v=2026.11.06.1',
+    'female-head-position-2.png': 'animations/head-position-chin-down-man-v1/frame-03-lower-2.webp?v=2026.11.06.1',
+    'female-head-position-3.png': 'animations/head-position-chin-down-man-v1/frame-04-near-rest.webp?v=2026.11.06.1',
+    'female-head-position-4.png': 'animations/head-position-chin-down-man-v1/frame-05-rest.webp?v=2026.11.06.1',
+    'female-head-position-5.png': 'animations/head-position-chin-down-man-v1/frame-06-hold-1.webp?v=2026.11.06.1',
+    'female-head-position-6.png': 'animations/head-position-chin-down-man-v1/frame-07-hold-2.webp?v=2026.11.06.1',
+    'female-head-position-7.png': 'animations/head-position-chin-down-man-v1/frame-08-rest-final.webp?v=2026.11.06.1',
     'female-empty-vessel-outline.webp': 'animations/empty-vessel-smooth-loop-trace-man-v10/empty-vessel-single-trace-preview.webp'
   };
   const avatarSlots = (file, emptyVessel) => ({
@@ -45,18 +45,18 @@
     'female-empty-vessel-outline.webp': emptyVessel
   });
   const womanSlots = {
-    ...avatarSlots('avatars/woman.png', 'animations/empty-vessel-smooth-loop-trace-woman-v4/empty-vessel-single-trace-preview.webp'),
-    'female-cloud-0.svg': 'avatars/woman/breathing/frame-0.png?v=clean-flow-v2',
-    'female-cloud-1.svg': 'avatars/woman/breathing/frame-1.png?v=clean-flow-v2',
-    'female-cloud-2.svg': 'avatars/woman/breathing/frame-2.png?v=clean-flow-v2',
-    'female-cloud-3.svg': 'avatars/woman/breathing/frame-3.png?v=clean-flow-v2',
-    'female-cloud-4.svg': 'avatars/woman/breathing/frame-4.png?v=clean-flow-v2'
+    ...avatarSlots('avatars/woman.webp', 'animations/empty-vessel-smooth-loop-trace-woman-v4/empty-vessel-single-trace-preview.webp'),
+    'female-cloud-0.svg': 'avatars/woman/breathing/frame-0.webp?v=clean-flow-v2',
+    'female-cloud-1.svg': 'avatars/woman/breathing/frame-1.webp?v=clean-flow-v2',
+    'female-cloud-2.svg': 'avatars/woman/breathing/frame-2.webp?v=clean-flow-v2',
+    'female-cloud-3.svg': 'avatars/woman/breathing/frame-3.webp?v=clean-flow-v2',
+    'female-cloud-4.svg': 'avatars/woman/breathing/frame-4.webp?v=clean-flow-v2'
   };
   const builtInCharacters = {
     man: { label: 'Man', slots: maleSlots },
     woman: { label: 'Woman', slots: womanSlots },
-    boy: { label: 'Boy', slots: avatarSlots('avatars/boy.png', 'animations/empty-vessel-smooth-loop-trace-boy-v4/empty-vessel-single-trace-preview.webp') },
-    girl: { label: 'Girl', slots: avatarSlots('avatars/girl.png', 'animations/empty-vessel-smooth-loop-trace-girl-v4/empty-vessel-single-trace-preview.webp') }
+    boy: { label: 'Boy', slots: avatarSlots('avatars/boy.webp', 'animations/empty-vessel-smooth-loop-trace-boy-v4/empty-vessel-single-trace-preview.webp') },
+    girl: { label: 'Girl', slots: avatarSlots('avatars/girl.webp', 'animations/empty-vessel-smooth-loop-trace-girl-v4/empty-vessel-single-trace-preview.webp') }
   };
   const studioAssets = window.WaveStudioAssets || {};
   const animationSlotsByAvatar = {};
@@ -96,7 +96,7 @@
     '</div>';
   const placeButtons = () => Object.entries(ENV.ENVIRONMENTS).map(([id, env]) =>
     '<button type="button" class="skin-place" data-environment="' + id + '">' +
-      '<img src="' + placeThumb(id, ENV.resolve(choice.time)) + '" alt="">' +
+      '<img src="' + placeThumb(id, ENV.resolve(choice.time)) + '" alt="" fetchpriority="high">' +
       '<span>' + env.label + '</span>' +
     '</button>').join('');
   const avatarButtons = () => Object.entries(CHARACTERS).map(([id, character]) =>
@@ -280,12 +280,57 @@
     document.querySelectorAll('.sc-host img,.sc-host image').forEach((el) => {
       if (el.hasAttribute('data-environment-image')) return;
       const attr = el.tagName.toLowerCase() === 'image' ? 'href' : 'src';
-      const base = el.dataset.avatarSlot || el.dataset.femaleSource || el.getAttribute(attr);
+      // Art whose step hasn't been reached keeps its file in data-lazy-* (see waveLoadMedia).
+      const target = el.hasAttribute('data-lazy-' + attr) ? 'data-lazy-' + attr : attr;
+      const base = el.dataset.avatarSlot || el.dataset.femaleSource || el.getAttribute(target);
       if (!base) return;
       el.dataset.femaleSource = base;
       const src = characterSource(base);
-      if (el.getAttribute(attr) !== src) el.setAttribute(attr, src);
+      if (el.getAttribute(target) !== src) el.setAttribute(target, src);
     });
+  }
+
+  // index.html authors every practice image and video with data-lazy-src, -href and
+  // -poster, so nothing for the practice downloads while this screen is open. After
+  // Begin, the practice passes each step's elements here. applyToPage has already
+  // resolved them for the committed avatar; this moves them into the real
+  // attributes and resolves once they have loaded (or failed, or 20 s passed).
+  const LAZY_ATTRS = [['data-lazy-poster', 'poster'], ['data-lazy-src', 'src'], ['data-lazy-href', 'href']];
+  const mediaLoads = new WeakMap();
+  function loadMedia(el) {
+    if (mediaLoads.has(el)) return mediaLoads.get(el);
+    const done = new Promise((resolve) => {
+      const finish = () => { clearTimeout(timer); resolve(); };
+      const timer = setTimeout(finish, 20000);
+      el.addEventListener(el.tagName === 'VIDEO' ? 'canplaythrough' : 'load', finish, { once: true });
+      el.addEventListener('error', finish, { once: true });
+    });
+    mediaLoads.set(el, done);
+    LAZY_ATTRS.forEach(([lazy, attr]) => {
+      const value = el.getAttribute(lazy);
+      if (value === null) return;
+      el.removeAttribute(lazy);
+      el.setAttribute(attr, value);
+    });
+    return done;
+  }
+  window.waveLoadMedia = (elements) => Promise.all([...elements].map(loadMedia));
+
+  // Picking a figure starts fetching its first practice step (the seat views) once
+  // the preview has loaded. The chosen place's practice scene is the preview image
+  // itself, so it is already loaded. Everything else waits for Begin.
+  const warmed = new Set();
+  function warmChoice() {
+    const warm = () => ['female-pose-1.svg', 'female-pose-0.svg'].forEach((slot) => {
+      const src = characterSource(slot);
+      if (warmed.has(src)) return;
+      warmed.add(src);
+      const img = new Image();
+      img.fetchPriority = 'low';
+      img.src = src;
+    });
+    if (figure.complete) warm();
+    else figure.addEventListener('load', warm, { once: true });
   }
 
   function commit() {
@@ -439,6 +484,7 @@
     if (button.dataset.environment) choice.environment = button.dataset.environment;
     if (button.classList.contains('skin-time') && ENV.TIMES.includes(button.dataset.time)) choice.time = button.dataset.time;
     if (button.dataset.avatar || button.dataset.environment || button.classList.contains('skin-time')) paint();
+    if (button.dataset.avatar || button.dataset.environment) warmChoice();
   });
 
   beginBtn.addEventListener('click', (e) => {

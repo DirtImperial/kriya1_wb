@@ -315,6 +315,8 @@ html.wave-arriving #skin-reopen { animation: skin-arrive 0.6s 1.3s ease both; }
   height: clamp(42px, 11vw, 70px);
   object-fit: cover;
   border-radius: 10px;
+  /* Solid stand-in while a thumbnail is still loading, so no card looks empty. */
+  background: #1d3a44;
   image-rendering: pixelated;
   pointer-events: none;
 }

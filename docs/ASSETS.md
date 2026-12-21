@@ -2,6 +2,8 @@
 
 Every file under `public/assets/`, as of the 4 Nov 2026 cleanup. Nothing in this folder was moved, merged or deleted during that cleanup.
 
+**21 Dec 2026 (first-load pass):** the PNG figure frames, stills, video posters, environment `day`/`night` images, `babaji-mountain-v1.png`, `grove.svg` and the four `empty-vessel-single-trace-preview.webp` traces were moved unchanged to `source/asset-originals/` (same relative paths). `public/assets/` now holds WebP copies written by `source/asset-tools/export_runtime_webp.py`, which documents each size and quality setting. The tables below still describe the originals. The practice template no longer references the `female-*.svg` frames as real sources, so they are never downloaded.
+
 Roles come from searching the app files, the review page, the archived pages, the legacy generators and the tests, and from loading the app in a browser. A file can have more than one role. **"Unreferenced in the audited code"** means no file in this repository refers to it. It may still matter as source artwork, so don't delete it on that basis.
 
 ## How the app uses artwork

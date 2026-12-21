@@ -4,3 +4,47 @@
   # Keep the repo root as the base so a dashboard base directory cannot
   # make the publish path resolve to a folder that does not exist.
   base = "."
+
+# Caching. Netlify does not document how two matching [[headers]] rules
+# combine, so no path below matches more than one rule.
+#
+# Long-lived: the runtime and fonts in assets/preview-bundle/ are named by a
+# unique ID per export and are never edited in place (see docs/ARCHITECTURE.md).
+[[headers]]
+  for = "/assets/preview-bundle/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/preview-bundle/*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Everything else under assets/ keeps its file name when its content changes
+# (some use a ?v= query, which headers can't match on), so browsers recheck
+# it after an hour. HTML, CSS and JS at the top level keep Netlify's default
+# (revalidate on every load).
+[[headers]]
+  for = "/assets/*.webp"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/assets/*.webm"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"

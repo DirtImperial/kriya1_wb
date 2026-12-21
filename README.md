@@ -15,9 +15,10 @@ A static guided practice: an Introduction, then six parts (Posture, Breath, Mant
 
 ## Active assets
 
-- Avatars: `public/assets/avatars/` (Man, Woman, Boy and Girl stills, and their thumbnails). `index.html` is written against `public/assets/female-*.svg`, and `chooser.js` swaps those for the chosen avatar.
-- Environments: `public/assets/environments/{grove,mountain,office}/` (day, night and thumbnails)
-- Other practice art: `public/assets/grove.svg`, `babaji-mountain-v1.png`, `mantra-arrow-original.png`, `share-preview-v1.png` (link preview)
+- Avatars: `public/assets/avatars/` (Man, Woman, Boy and Girl stills and frames as WebP, and their PNG thumbnails). `index.html` names figure art by `female-*` slot, and `chooser.js` resolves each slot to the chosen avatar's file. The `female-*.svg` files are never downloaded.
+- Environments: `public/assets/environments/<scene>/` (`day.webp`, `night.webp` and JPEG thumbnails)
+- Other practice art: `public/assets/grove-v1.webp`, `babaji-mountain-v1.webp`, `mantra-arrow.png`, `share-preview-v1.png` (link preview)
+- Full-size originals of every re-exported image: `source/asset-originals/` (same paths as under `public/assets/`). `python3 source/asset-tools/export_runtime_webp.py` rewrites the deployed WebP copies from them.
 - Runtime and fonts: `public/assets/preview-bundle/`
 
 Every file's size, transparency and roles: [docs/ASSETS.md](docs/ASSETS.md). How to add or replace an avatar or environment: [docs/EDITING.md](docs/EDITING.md).
@@ -36,6 +37,12 @@ Every file's size, transparency and roles: [docs/ASSETS.md](docs/ASSETS.md). How
 | `archive/` | Superseded pages (the last generated page and three early variants) kept for recovery |
 | `docs/` | Architecture, asset manifest, editing guide, the 2 Nov 2026 audit with screenshots, and historical deployment notes |
 | `tests/` | Checks of `environment.js` and the practice's progress rules, run against the shipped files |
+
+## Loading
+
+The opening screen loads only what it shows: the place thumbnails, the avatar icons, and the chosen scene and figure. Every image and video in the practice template carries `data-lazy-src`, `data-lazy-href` or `data-lazy-poster` instead of a real source, because the browser parses `<x-dc>` as live HTML before the runtime renders it. After Begin, `mediaFor(i)` in `index.html` lists what step `i` shows (for the chosen avatar only) and `window.waveLoadMedia` in `chooser.js` sets the sources: the current step first, then every other step in order. Picking a figure on the opening screen prefetches its first posture step.
+
+Caching (`netlify.toml`): `assets/preview-bundle/*.js` and `*.woff2` are cached for a year as immutable, because each file has a unique ID name and is never edited in place. Other assets keep their names when they change, so they are cached for an hour. Give a changed asset a new file name or `?v=` anyway, so the change shows up immediately.
 
 ## Publish
 

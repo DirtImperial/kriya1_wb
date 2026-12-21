@@ -9,47 +9,47 @@ const chooser = fs.readFileSync(path.join(publicRoot, 'chooser.js'), 'utf8');
 const html = fs.readFileSync(path.join(publicRoot, 'index.html'), 'utf8');
 
 const maleAssets = [
-  'assets/avatars/man/breathing/frame-0.png',
-  'assets/avatars/man/breathing/frame-1.png',
-  'assets/avatars/man/breathing/frame-2.png',
-  'assets/avatars/man/breathing/frame-3.png',
-  'assets/avatars/man/breathing/frame-4.png',
+  'assets/avatars/man/breathing/frame-0.webp',
+  'assets/avatars/man/breathing/frame-1.webp',
+  'assets/avatars/man/breathing/frame-2.webp',
+  'assets/avatars/man/breathing/frame-3.webp',
+  'assets/avatars/man/breathing/frame-4.webp',
   'assets/avatars/man/poses/front-palms-down.png',
-  'assets/avatars/man/poses/front-palms-up.png',
-  'assets/avatars/man/poses/front-hands-lap.png',
-  'assets/avatars/man/poses/side-upright.png',
-  'assets/avatars/man/poses/side-cushion.png'
+  'assets/avatars/man/poses/front-palms-up.webp',
+  'assets/avatars/man/poses/front-hands-lap.webp',
+  'assets/avatars/man/poses/side-upright.webp',
+  'assets/avatars/man/poses/side-cushion.webp'
 ];
 
 const womanBreathingAssets = [
-  'assets/avatars/woman/breathing/frame-0.png',
-  'assets/avatars/woman/breathing/frame-1.png',
-  'assets/avatars/woman/breathing/frame-2.png',
-  'assets/avatars/woman/breathing/frame-3.png',
-  'assets/avatars/woman/breathing/frame-4.png'
+  'assets/avatars/woman/breathing/frame-0.webp',
+  'assets/avatars/woman/breathing/frame-1.webp',
+  'assets/avatars/woman/breathing/frame-2.webp',
+  'assets/avatars/woman/breathing/frame-3.webp',
+  'assets/avatars/woman/breathing/frame-4.webp'
 ];
 
 const spineUprightAssets = [
-  'assets/animations/spine-upright-man-v4/frame-01-rounded.png',
-  'assets/animations/spine-upright-man-v4/frame-02-lengthening.png',
-  'assets/animations/spine-upright-man-v4/frame-03-upright.png'
+  'assets/animations/spine-upright-man-v4/frame-01-rounded.webp',
+  'assets/animations/spine-upright-man-v4/frame-02-lengthening.webp',
+  'assets/animations/spine-upright-man-v4/frame-03-upright.webp'
 ];
 
 const shoulderReleaseAssets = [
-  'assets/animations/shoulders-relaxed-man-v2-approved/frame-01-raised.png',
-  'assets/animations/shoulders-relaxed-man-v2-approved/frame-02-release.png',
-  'assets/animations/shoulders-relaxed-man-v2-approved/frame-03-relaxed.png'
+  'assets/animations/shoulders-relaxed-man-v2-approved/frame-01-raised.webp',
+  'assets/animations/shoulders-relaxed-man-v2-approved/frame-02-release.webp',
+  'assets/animations/shoulders-relaxed-man-v2-approved/frame-03-relaxed.webp'
 ];
 
 const headPositionAssets = [
-  'assets/animations/head-position-chin-down-man-v1/frame-01-head-high.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-02-lower-1.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-03-lower-2.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-04-near-rest.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-05-rest.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-06-hold-1.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-07-hold-2.png',
-  'assets/animations/head-position-chin-down-man-v1/frame-08-rest-final.png'
+  'assets/animations/head-position-chin-down-man-v1/frame-01-head-high.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-02-lower-1.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-03-lower-2.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-04-near-rest.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-05-rest.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-06-hold-1.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-07-hold-2.webp',
+  'assets/animations/head-position-chin-down-man-v1/frame-08-rest-final.webp'
 ];
 
 const emptyVesselAssets = [
@@ -59,17 +59,26 @@ const emptyVesselAssets = [
   'assets/animations/empty-vessel-smooth-loop-trace-girl-v4/empty-vessel-single-trace-preview.webp'
 ];
 
-function pngSize(filename) {
+// Pixel size of a PNG or WebP (lossy VP8, lossless VP8L or extended VP8X).
+function imageSize(filename) {
   const data = fs.readFileSync(filename);
-  assert.equal(data.toString('ascii', 1, 4), 'PNG');
-  return [data.readUInt32BE(16), data.readUInt32BE(20)];
+  if (data.toString('ascii', 1, 4) === 'PNG') return [data.readUInt32BE(16), data.readUInt32BE(20)];
+  assert.equal(data.toString('ascii', 8, 12), 'WEBP', `${filename} is not PNG or WebP`);
+  const chunk = data.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return [1 + data.readUIntLE(24, 3), 1 + data.readUIntLE(27, 3)];
+  if (chunk === 'VP8L') {
+    const bits = data.readUInt32LE(21);
+    return [1 + (bits & 0x3fff), 1 + ((bits >> 14) & 0x3fff)];
+  }
+  assert.equal(chunk, 'VP8 ');
+  return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
 }
 
 test('every installed male frame exists on the shared 1024 canvas', () => {
   for (const asset of maleAssets) {
     const filename = path.join(publicRoot, asset);
     assert.ok(fs.existsSync(filename), `${asset} is missing`);
-    assert.deepEqual(pngSize(filename), [1024, 1024], `${asset} changed canvas`);
+    assert.deepEqual(imageSize(filename), [1024, 1024], `${asset} changed canvas`);
   }
 });
 
@@ -77,10 +86,10 @@ test('the male avatar uses the approved posture and five-stage breathing slots',
   for (const asset of [...maleAssets, ...spineUprightAssets].filter((name) => !name.endsWith('front-palms-down.png'))) {
     assert.ok(chooser.includes(asset.replace('assets/', '')), `${asset} is not wired into chooser.js`);
   }
-  assert.match(chooser, /'female-pose-0\.svg': 'avatars\/man\/poses\/side-cushion\.png'/);
-  assert.match(chooser, /'female-pose-1\.svg': 'avatars\/man\/poses\/side-upright\.png'/);
-  assert.match(chooser, /'female-pose-2\.svg': 'avatars\/man\/poses\/front-palms-up\.png'/);
-  assert.match(chooser, /'female-pose-3\.svg': 'avatars\/man\/poses\/front-hands-lap\.png'/);
+  assert.match(chooser, /'female-pose-0\.svg': 'avatars\/man\/poses\/side-cushion\.webp'/);
+  assert.match(chooser, /'female-pose-1\.svg': 'avatars\/man\/poses\/side-upright\.webp'/);
+  assert.match(chooser, /'female-pose-2\.svg': 'avatars\/man\/poses\/front-palms-up\.webp'/);
+  assert.match(chooser, /'female-pose-3\.svg': 'avatars\/man\/poses\/front-hands-lap\.webp'/);
   assert.ok(html.includes('data-vfig="4"'));
   // Both SO HUM stages and the integration stages reuse the Fill & empty breathing figure.
   assert.ok(html.includes("return S.graphic === 'vessel' || S.graphic === 'mantra' || S.graphic === 'mantra-cycle' || !!S.breath;"));
@@ -97,19 +106,19 @@ test('the woman uses the exact five-stage male breathing effect transfer', () =>
   for (const asset of womanBreathingAssets) {
     const filename = path.join(publicRoot, asset);
     assert.ok(fs.existsSync(filename), `${asset} is missing`);
-    assert.deepEqual(pngSize(filename), [1400, 1400], `${asset} changed the woman canvas`);
+    assert.deepEqual(imageSize(filename), [1400, 1400], `${asset} changed the woman canvas`);
     assert.ok(chooser.includes(asset.replace('assets/', '')), `${asset} is not wired into chooser.js`);
   }
   for (let index = 0; index < 5; index += 1) {
-    assert.match(chooser, new RegExp(`'female-cloud-${index}\\.svg': 'avatars/woman/breathing/frame-${index}\\.png\\?v=clean-flow-v2'`));
+    assert.match(chooser, new RegExp(`'female-cloud-${index}\\.svg': 'avatars/woman/breathing/frame-${index}\\.webp\\?v=clean-flow-v2'`));
   }
   for (let index = 0; index < 5; index += 1) {
-    const continuous = path.join(publicRoot, `assets/avatars/woman/breathing/continuous-pixel/frame-${index}.png`);
+    const continuous = path.join(publicRoot, `assets/avatars/woman/breathing/continuous-pixel/frame-${index}.webp`);
     assert.ok(fs.existsSync(continuous), `continuous woman frame ${index} is missing`);
-    assert.deepEqual(pngSize(continuous), [1400, 1400], `continuous woman frame ${index} changed canvas`);
+    assert.deepEqual(imageSize(continuous), [1400, 1400], `continuous woman frame ${index} changed canvas`);
   }
   assert.ok(html.includes('data-vessel-woman-continuous'));
-  assert.ok(html.includes('continuous-pixel/frame-4.png?v=clean-flow-v5'));
+  assert.ok(html.includes('continuous-pixel/frame-4.webp?v=clean-flow-v5'));
   assert.ok(html.includes('context.imageSmoothingEnabled = false'));
   assert.ok(html.includes("querySelector('[data-vessel-' + avatar + '-continuous]')"));
   assert.match(html, /const level = \(1 - Math\.cos\(phase \* Math\.PI \* 2\)\) \* 2;/);
@@ -117,13 +126,13 @@ test('the woman uses the exact five-stage male breathing effect transfer', () =>
 
 test('the male vessel uses one continuous anatomical breath loop', () => {
   const loop = path.join(publicRoot, 'assets/avatars/man/breathing/continuous-anatomical-breath-v1.webm');
-  const poster = path.join(publicRoot, 'assets/avatars/man/breathing/continuous-anatomical-breath-v1-poster.png');
+  const poster = path.join(publicRoot, 'assets/avatars/man/breathing/continuous-anatomical-breath-v1-poster.webp');
   assert.ok(fs.existsSync(loop), 'the anatomical male breathing loop is missing');
   assert.ok(fs.statSync(loop).size > 100000, 'the anatomical male breathing loop is empty');
   assert.ok(fs.existsSync(poster), 'the anatomical male breathing poster is missing');
   assert.ok(html.includes('data-vessel-man-continuous'));
   assert.ok(html.includes('continuous-anatomical-breath-v1.webm?v=anatomical-breath-v1'));
-  assert.ok(html.includes('continuous-anatomical-breath-v1-poster.png?v=anatomical-breath-v1'));
+  assert.ok(html.includes('continuous-anatomical-breath-v1-poster.webp?v=anatomical-breath-v1'));
   assert.ok(html.includes('continuous.loop = true'));
   assert.ok(html.includes('continuous.muted = true'));
 });
@@ -151,7 +160,7 @@ test('the shoulder instruction replaces one full frame at a time without stackin
   for (const asset of shoulderReleaseAssets) {
     const filename = path.join(publicRoot, asset);
     assert.ok(fs.existsSync(filename), `${asset} is missing`);
-    assert.deepEqual(pngSize(filename), [1254, 1254], `${asset} changed the approved still-frame canvas`);
+    assert.deepEqual(imageSize(filename), [1254, 1254], `${asset} changed the approved still-frame canvas`);
     assert.ok(chooser.includes(asset.replace('assets/', '')), `${asset} is not wired into chooser.js`);
   }
   assert.ok(html.includes('class="shoulder-release-sequence"'));
@@ -166,28 +175,28 @@ test('the shoulder instruction replaces one full frame at a time without stackin
   assert.ok(html.includes('clearTimeout(this._shoulderReleaseTimer)'));
   assert.ok(!html.includes('shoulder-sequence-active'));
   assert.ok(!html.includes('shoulder-frame-raised'));
-  assert.equal((html.match(/<img class="seat-cue-arrow shoulder-cue-arrow [^"]+" src="assets\/animations\/seat-cue-arrows-v1\/arrow-down\.png"/g) || []).length, 2, 'one down arrow above each shoulder');
+  assert.equal((html.match(/<img class="seat-cue-arrow shoulder-cue-arrow [^"]+" data-lazy-src="assets\/animations\/seat-cue-arrows-v1\/arrow-down\.png"/g) || []).length, 2, 'one down arrow above each shoulder');
   assert.ok(fs.existsSync(path.join(publicRoot, 'assets/animations/seat-cue-arrows-v1/arrow-down.png')));
   for (let index = 0; index < 3; index += 1) {
     assert.ok(chooser.includes(`'female-shoulders-relaxed-${index}.png'`));
   }
-  assert.ok(chooser.includes("'female-shoulders-relaxed-0.png': 'animations/shoulders-relaxed-man-v2-approved/frame-01-raised.png'"));
-  assert.ok(chooser.includes("'female-shoulders-relaxed-1.png': 'animations/shoulders-relaxed-man-v2-approved/frame-03-relaxed.png'"));
-  assert.ok(chooser.includes("'female-shoulders-relaxed-2.png': 'animations/shoulders-relaxed-man-v2-approved/frame-02-release.png'"));
+  assert.ok(chooser.includes("'female-shoulders-relaxed-0.png': 'animations/shoulders-relaxed-man-v2-approved/frame-01-raised.webp'"));
+  assert.ok(chooser.includes("'female-shoulders-relaxed-1.png': 'animations/shoulders-relaxed-man-v2-approved/frame-03-relaxed.webp'"));
+  assert.ok(chooser.includes("'female-shoulders-relaxed-2.png': 'animations/shoulders-relaxed-man-v2-approved/frame-02-release.webp'"));
 });
 
 test('the spine instruction restarts a three-frame avatar-aware lengthening sequence', () => {
   for (const asset of spineUprightAssets) {
     const filename = path.join(publicRoot, asset);
     assert.ok(fs.existsSync(filename), `${asset} is missing`);
-    assert.deepEqual(pngSize(filename), [1254, 1254], `${asset} changed the approved still-frame canvas`);
+    assert.deepEqual(imageSize(filename), [1254, 1254], `${asset} changed the approved still-frame canvas`);
     assert.ok(chooser.includes(asset.replace('assets/', '')), `${asset} is not wired into chooser.js`);
   }
   assert.ok(html.includes("if (window.location.protocol === 'file:')"));
   assert.ok(html.includes("window.location.replace('http://127.0.0.1:8766/app/' + window.location.search + window.location.hash)"));
   assert.ok(html.includes('class="spine-upright-sequence"'));
   assert.equal((html.match(/data-avatar-slot="female-spine-upright-[0-2]\.png"/g) || []).length, 3);
-  assert.equal((html.match(/<img class="seat-cue-arrow spine-cue-arrow [^"]+" src="assets\/animations\/seat-cue-arrows-v1\/arrow-up\.png"/g) || []).length, 2, 'one up arrow on each side of the head');
+  assert.equal((html.match(/<img class="seat-cue-arrow spine-cue-arrow [^"]+" data-lazy-src="assets\/animations\/seat-cue-arrows-v1\/arrow-up\.png"/g) || []).length, 2, 'one up arrow on each side of the head');
   assert.ok(fs.existsSync(path.join(publicRoot, 'assets/animations/seat-cue-arrows-v1/arrow-up.png')));
   assert.equal((html.match(/animation:spine-(?:rounded|lengthening|upright) 3\.8s steps\(1,end\) infinite/g) || []).length, 3);
   assert.ok(html.includes("classList.toggle('spine-sequence-active'"));
@@ -204,7 +213,7 @@ test('the head instruction replaces one full frame at a time without stacking ou
   for (const asset of headPositionAssets) {
     const filename = path.join(publicRoot, asset);
     assert.ok(fs.existsSync(filename), `${asset} is missing`);
-    assert.deepEqual(pngSize(filename), [1254, 1254], `${asset} changed the approved master canvas`);
+    assert.deepEqual(imageSize(filename), [1254, 1254], `${asset} changed the approved master canvas`);
     assert.ok(chooser.includes(asset.replace('assets/', '')), `${asset} is not wired into chooser.js`);
   }
   assert.ok(html.includes('class="head-position-sequence"'));
@@ -249,8 +258,8 @@ test('the empty vessel instruction restarts a breath-paced contour trace for eve
 test('the spine scene keeps the same full registered figure canvas', () => {
   const column = html.match(/<div data-layer="column"[\s\S]*?<\/div>/)?.[0];
   assert.ok(column, 'column layer is missing');
-  assert.ok(column.includes('<image href="assets/female-cloud-0.svg" x="0" y="0" width="1024" height="1024"/>'));
-  assert.ok(column.includes('data-registration-master="assets/avatars/man/poses/side-upright.png"'));
+  assert.ok(column.includes('<image data-lazy-href="assets/female-cloud-0.svg" x="0" y="0" width="1024" height="1024"/>'));
+  assert.ok(column.includes('data-registration-master="assets/avatars/man/poses/side-upright.webp"'));
   assert.match(html, /transform:\s*translate\(-1\.054%,\s*2\.807%\)\s*scale\(\.9383\)/);
   assert.ok(!column.includes('width="844"'));
 });
