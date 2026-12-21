@@ -60,7 +60,7 @@
       label: item.label.trim(),
       locked: Boolean(item.locked),
       avatars: validAvatars(item.avatars) ? [...new Set(item.avatars)] : null,
-      variants: { day: `assets/environments/${scene}/day.png`, night: `assets/environments/${scene}/night.png` },
+      variants: { day: `assets/environments/${scene}/day.webp`, night: `assets/environments/${scene}/night.webp` },
       stage: coverStage(item.stage)
     };
   }
@@ -122,6 +122,15 @@
     return { ...sharedAvatarStage };
   }
 
+  // Scenes ship as day.webp / night.webp (full-size PNGs are kept in
+  // source/asset-originals/). A scene installed later with only PNGs still shows:
+  // its .webp fails once, and from then on that scene uses the .png.
+  const missingWebp = new Set();
+  const fallbackWatched = new WeakSet();
+  function scenePath(path) {
+    return missingWebp.has(path) ? path.replace(/\.webp$/, '.png') : path;
+  }
+
   function renderStage(stage, asset) {
     const s = asset.stage;
     const matrix = `matrix(${s.scale} 0 0 ${s.scale} ${s.x} ${s.y})`;
@@ -129,8 +138,18 @@
     const images = stage.querySelectorAll
       ? stage.querySelectorAll('[data-environment-image],[data-skin-image]')
       : document.querySelectorAll('[data-environment-image]');
+    const path = scenePath(asset.path);
     images.forEach((image) => {
-      if (image.getAttribute('href') !== asset.path) image.setAttribute('href', asset.path);
+      if (typeof image.addEventListener === 'function' && !fallbackWatched.has(image)) {
+        fallbackWatched.add(image);
+        image.addEventListener('error', () => {
+          const failed = image.getAttribute('href') || '';
+          if (!/\.webp$/.test(failed) || missingWebp.has(failed)) return;
+          missingWebp.add(failed);
+          image.setAttribute('href', scenePath(failed));
+        });
+      }
+      if (image.getAttribute('href') !== path) image.setAttribute('href', path);
     });
     // Remove a legacy floor-fill group if this page was hot-reloaded from the old
     // mirrored renderer. Fresh markup no longer creates one.

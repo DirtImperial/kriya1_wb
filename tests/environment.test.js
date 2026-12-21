@@ -50,7 +50,7 @@ test('every scene has both variants at the shared path layout', () => {
   const { env } = load(local(12));
   for (const [scene, item] of Object.entries(env.ENVIRONMENTS)) {
     for (const variant of ['day', 'night']) {
-      assert.equal(item.variants[variant], `assets/environments/${scene}/${variant}.png`);
+      assert.equal(item.variants[variant], `assets/environments/${scene}/${variant}.webp`);
       assert.ok(fs.existsSync(path.join(__dirname, '../public', item.variants[variant])), `${scene}/${variant} missing`);
     }
   }
@@ -180,9 +180,9 @@ test('automatic choice is frozen for the session; manual choice wins', () => {
   env.beginSession('auto');
   at(19, 30); // the evening arrives mid-practice
   assert.equal(env.apply('grove', 'auto').variant, 'day');
-  assert.equal(images[0].href, 'assets/environments/grove/day.png');
+  assert.equal(images[0].href, 'assets/environments/grove/day.webp');
   assert.equal(root.dataset.time, 'day');
-  assert.equal(env.apply('mountain', 'auto').path, 'assets/environments/mountain/day.png');
+  assert.equal(env.apply('mountain', 'auto').path, 'assets/environments/mountain/day.webp');
   assert.equal(env.apply('mountain', 'night').variant, 'night');
   env.beginSession('auto'); // next practice re-evaluates
   assert.equal(env.apply('grove', 'auto').variant, 'night');
@@ -201,7 +201,7 @@ test('the figure stays put: only the background moves, and the same way day and 
   const mountain = stage.transform;
   env.apply('mountain', 'night');
   assert.equal(stage.transform, mountain);
-  assert.ok(images.every((el) => el.href === 'assets/environments/mountain/night.png'));
+  assert.ok(images.every((el) => el.href === 'assets/environments/mountain/night.webp'));
   const m = env.ENVIRONMENTS.mountain.stage;
   assert.deepEqual({ ...m }, { scale: 1.035, x: -27.208, y: -18.989 });
   assert.equal(env.ENVIRONMENTS.office.label, 'Sunlit Office');
